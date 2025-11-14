@@ -1,0 +1,50 @@
+:root{
+    --bg:#f5f7fb;--card:#fff;--muted:#6b7280;--accent:#2563eb;--danger:#ef4444;--glass:rgba(255,255,255,0.6);
+  }
+  [data-theme="dark"]{ --bg:#0b1020; --card:#0f1724; --muted:#9aa4b2; --accent:#60a5fa; --danger:#f87171; --glass:rgba(255,255,255,0.03); color:#e6eef8 }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;background:var(--bg);color:inherit}
+  .app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+  .sidebar{background:var(--card);padding:18px;border-right:1px solid rgba(0,0,0,0.06);transition:width .25s;display:flex;flex-direction:column;gap:12px}
+  .sidebar.collapsed{width:70px}
+  .brand{font-weight:700;display:flex;align-items:center;gap:10px}
+  .nav{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+  .nav a{display:flex;align-items:center;gap:10px;padding:8px;border-radius:8px;color:var(--muted);text-decoration:none}
+  .nav a.active{background:linear-gradient(90deg,var(--accent),#7dd3fc33);color:var(--accent)}
+  .collapse-btn{margin-left:auto;background:transparent;border:0;padding:6px;cursor:pointer}
+  header.topbar{display:flex;align-items:center;gap:12px;padding:12px 18px;background:transparent;border-bottom:1px solid rgba(0,0,0,0.04)}
+  .search{flex:1;display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--card);border-radius:12px}
+  .search input{border:0;background:transparent;outline:0;width:100%}
+  .icons{display:flex;gap:8px;align-items:center}
+  .icon-btn{background:var(--card);padding:8px;border-radius:8px;border:0}
+  main{padding:18px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 1px 0 rgba(0,0,0,0.04)}
+  .stat{display:flex;align-items:center;justify-content:space-between}
+  .chart{height:140px;padding:10px}
+  /* Simple CSS bar chart */
+  .bars{display:flex;align-items:end;gap:8px;height:100%}
+  .bar{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(180deg,var(--accent),#7dd3fc44);display:flex;align-items:end;justify-content:center}
+  .bar span{transform:translateY(-6px);font-size:12px;color:var(--card)}
+  table{width:100%;border-collapse:collapse}
+  th,td{padding:10px;text-align:left;border-bottom:1px solid rgba(0,0,0,0.04)}
+  .table-wrap{overflow:auto;background:var(--card);border-radius:12px;padding:10px}
+  .controls{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .btn{padding:8px 10px;border-radius:8px;border:0;background:var(--accent);color:white;cursor:pointer}
+  .btn.secondary{background:transparent;color:var(--accent);border:1px solid rgba(37,99,235,0.15)}
+  .right-panel{width:360px;padding:18px;background:transparent;border-left:1px solid rgba(0,0,0,0.04)}
+  .layout{display:grid;grid-template-columns:1fr 360px}
+  .task-list{display:flex;flex-direction:column;gap:8px}
+  .task{background:var(--card);padding:10px;border-radius:8px;display:flex;justify-content:space-between;gap:8px}
+  .tags{display:flex;gap:6px}
+  .tag{padding:4px 8px;border-radius:6px;font-size:12px}
+  .low{background:#d1fae5;color:#065f46}.med{background:#fff7ed;color:#92400e}.high{background:#fee2e2;color:#7f1d1d}
+  .modal-backdrop{position:fixed;inset:0;background:rgba(0,0,0,0.4);display:flex;align-items:center;justify-content:center;z-index:60}
+  .modal{background:var(--card);padding:16px;border-radius:10px;width:520px;max-width:95%}
+  .toast{position:fixed;right:18px;bottom:18px;background:var(--card);padding:10px 14px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,0.12);display:flex;gap:10px;align-items:center}
+  .small{font-size:12px;color:var(--muted)}
+  .form-row{display:flex;gap:8px}
+  label{display:block;font-size:13px;margin-bottom:6px}
+  input,select,textarea{width:100%;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:transparent}
+  .pager{display:flex;gap:6px;align-items:center}
+  @media (max-width:900px){.app{grid-template-columns:1fr}.right-panel{display:none}.layout{grid-template-columns:1fr}}

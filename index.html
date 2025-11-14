@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Dynamic Dashboard & Task Automation Panel</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<div id="app" class="app" data-theme="light">
+  <aside id="sidebar" class="sidebar">
+    <div class="brand"><strong>DashPanel</strong><button id="collapse" class="collapse-btn">☰</button></div>
+    <nav class="nav">
+      <a href="#" class="active" data-page="dashboard">🏠 Dashboard</a>
+      <a href="#" data-page="users">👥 Users</a>
+      <a href="#" data-page="tasks">🗂 Tasks</a>
+      <a href="#" data-page="settings">⚙️ Settings</a>
+    </nav>
+    <div style="margin-top:auto;font-size:12px;color:var(--muted)">Powered by Vanilla JS</div>
+  </aside>
+  <div style="display:flex;flex-direction:column;flex:1">
+    <header class="topbar">
+      <div class="search"><input id="globalSearch" placeholder="Search users or tasks..."/></div>
+      <div class="icons">
+        <button id="notifBtn" class="icon-btn">🔔</button>
+        <div style="position:relative">
+          <button id="themeToggle" class="icon-btn">🌗</button>
+        </div>
+        <div class="profile icon-btn" style="display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:10px">
+          <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='28' height='28'><rect width='100%' height='100%' fill='%232563eb' rx='6'/><text x='50%' y='55%' font-size='14' font-family='Arial' text-anchor='middle' fill='white'>U</text></svg>" alt="user" style="width:28px;height:28px;border-radius:6px"/>
+          <div style="display:flex;flex-direction:column;text-align:left"><strong style="font-size:13px">Admin</strong><span class="small">admin@example.com</span></div>
+        </div>
+      </div>
+    </header>
+    <main>
+      <div id="pages" class="layout">
+        <section id="mainArea">
+          <div class="grid" style="margin-bottom:12px">
+            <div class="card stat">
+              <div>
+                <div class="small">Total Users</div>
+                <div id="totalUsers" style="font-size:18px;font-weight:700">—</div>
+              </div>
+              <div style="text-align:right">📨</div>
+            </div>
+            <div class="card stat">
+              <div>
+                <div class="small">Tasks</div>
+                <div id="totalTasks" style="font-size:18px;font-weight:700">0</div>
+              </div>
+              <div style="text-align:right">✅</div>
+            </div>
+            <div class="card stat">
+              <div>
+                <div class="small">Completed</div>
+                <div id="completedPct" style="font-size:18px;font-weight:700">0%</div>
+              </div>
+              <div style="text-align:right">⭐</div>
+            </div>
+          </div>
+
+          <div class="grid">
+            <div class="card chart">
+              <div class="small">Users by Company (CSS Bar Chart)</div>
+              <div id="chart" class="bars" style="margin-top:8px"> <!-- bars injected --> </div>
+            </div>
+            <div class="card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <div>
+                  <div class="small">Users Table</div>
+                  <strong>API Results</strong>
+                </div>
+                <div class="controls">
+                  <select id="sortSelect" class="small"><option value="az">Sort: A–Z</option><option value="za">Sort: Z–A</option></select>
+                  <button id="refreshBtn" class="btn secondary">Refresh</button>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <input id="tableSearch" placeholder="Search table..." style="margin-bottom:8px;padding:8px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);width:100%"/>
+                <table>
+                  <thead><tr><th>Name</th><th>Username</th><th>Email</th><th>City</th><th>Company</th></tr></thead>
+                  <tbody id="usersTbody"></tbody>
+                </table>
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+                  <div class="small">Showing <span id="showingRange">0</span></div>
+                  <div class="pager" id="pager"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tasks view (main) -->
+          <div id="tasksView" style="margin-top:14px"></div>
+
+        </section>
+
+        <aside class="right-panel">
+          <div class="card" style="margin-bottom:12px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <strong>Task Automation</strong>
+              <button id="addTaskBtn" class="btn">+ New</button>
+            </div>
+            <div style="display:flex;gap:8px;margin-bottom:8px">
+              <select id="filterPriority"><option value="all">All Priorities</option><option value="low">Low</option><option value="med">Medium</option><option value="high">High</option></select>
+              <select id="filterStatus"><option value="all">All Status</option><option value="todo">To Do</option><option value="inprogress">In Progress</option><option value="done">Done</option></select>
+              <button id="filterUpcoming" class="btn secondary">Upcoming 7d</button>
+            </div>
+            <div id="taskListContainer" class="task-list" style="max-height:380px;overflow:auto"></div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><strong>Settings</strong></div>
+            <div style="display:flex;flex-direction:column;gap:8px">
+              <label class="small">Theme</label>
+              <div style="display:flex;gap:8px"><button id="setLight" class="btn secondary">Light</button><button id="setDark" class="btn">Dark</button></div>
+              <div class="small" style="margin-top:8px">README & Download</div>
+              <button id="downloadReadme" class="btn secondary">Download README</button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>
+
+<!-- Modal & Toast container -->
+<div id="overlayRoot"></div>
+<div id="toastRoot" style="position:fixed;right:18px;bottom:18px;z-index:80"></div>
+
+<!-- Embedded README (used for download) -->
+<template id="readmeTemplate">
+# Dynamic Dashboard & Task Automation Panel
+</template>
+
+<script src="app.js"></script>
+</body>
+</html>
